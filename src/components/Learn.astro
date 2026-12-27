@@ -1,14 +1,23 @@
 ---
 import Icon from './Icon.astro';
 import Frame from './Frame.astro';
-import { learning } from '../data/products';
+import { learning, type Feature } from '../data/products';
 import '../styles/learn.css';
----
-<section class="learn" aria-label="Learning products">
-  <div class="wrap">
-    <h2 class="h2" data-reveal>Learn by doing</h2>
 
-    {learning.map((f) => (
+interface Props {
+  title?: string;
+  label?: string;
+  items?: Feature[];
+  plain?: boolean;
+}
+
+const { title = 'Learn by doing', label = 'Learning products', items = learning, plain = false } = Astro.props;
+---
+<section class:list={['learn', plain && 'learn-plain']} aria-label={label}>
+  <div class="wrap">
+    <h2 class="h2" data-reveal>{title}</h2>
+
+    {items.map((f) => (
       <article class:list={['feature', f.flip && 'feature-flip']} id={f.id}>
         <div class="feature-copy" data-reveal>
           <span class="tile-mark" aria-hidden="true"><Icon name={f.icon} strokeWidth={2} /></span>

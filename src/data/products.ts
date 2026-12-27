@@ -13,6 +13,7 @@ const shots = {
   sleuthbox: { src: '/assets/shots/sleuthbox-case.webp', width: 1600, height: 1093 },
   numberDuel: { src: '/assets/shots/numberduel-home.webp', width: 1600, height: 1093 },
   academy: { src: '/assets/shots/academy-lesson.webp', width: 1280, height: 631 },
+  socialLead: { src: '/assets/shots/social-lead-home.webp', width: 1600, height: 880 },
 };
 
 export const heroShot = {
@@ -23,7 +24,7 @@ export const heroShot = {
 
 export interface Tile {
   id: string;
-  variant: 'sleuth' | 'academy' | 'duel';
+  variant: 'lead' | 'sleuth' | 'academy' | 'duel';
   icon: IconName;
   title: string;
   text: string;
@@ -32,6 +33,11 @@ export interface Tile {
 }
 
 export const tiles: Tile[] = [
+  {
+    id: 'social-lead', variant: 'lead', icon: 'chat', title: 'Social Lead',
+    text: 'Finds people asking to buy what you sell in the comments under other sellers\' posts.',
+    shot: { ...shots.socialLead, alt: 'The Lacefi Social Lead home page: Someone just asked for what you sell' },
+  },
   {
     id: 'sleuthbox', variant: 'sleuth', icon: 'magnifier', title: 'Sleuthbox',
     text: 'Solve crime cases by writing SQL.',
@@ -51,6 +57,21 @@ export interface Feature {
   frame: Shot & { url: string; night?: boolean };
   flip?: boolean;
 }
+
+export const business: Feature[] = [
+  {
+    id: 'social-lead', title: 'Lacefi Social Lead', icon: 'chat',
+    body: 'People ask to buy in the comments under other sellers\' posts: "Bei?", "Iko size 42?", "Mnadeliver Rongai?". Social Lead reads those public comments, keeps only real buyers and shows them to you with a reply already written. You send it yourself, from your own account.',
+    facts: [
+      'Each buyer marked Hot or Warm, with the reason and the product they want',
+      'Replies in English, Swahili or Sheng, with your price and WhatsApp number',
+      'New searches every few hours and a 7am email of who to reply to first',
+      '3-day free trial, no card needed. Pay by M-Pesa or card',
+    ],
+    cta: { href: links.socialLeadSignup, label: 'Start free trial', icon: 'chat' },
+    frame: { url: 'social-lead.lacefi.co.ke', ...shots.socialLead, alt: 'The Lacefi Social Lead home page with example buyer comments on a live video' },
+  },
+];
 
 export const learning: Feature[] = [
   {
