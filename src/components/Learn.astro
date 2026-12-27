@@ -29,5 +29,6 @@ const { title = 'Learn by doing', label = 'Learning products', items = learning,
         <Frame {...f.frame} variant={f.frame.night ? 'night' : undefined} reveal side />
       </article>
     ))}
+    <slot />
   </div>
 </section>

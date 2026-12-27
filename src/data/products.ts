@@ -1,4 +1,4 @@
-// Product copy: the bento tiles and the learning products.
+// Product copy: the hero screenshot and each product's section.
 import type { IconName } from '../components/icons';
 import { links } from './site';
 
@@ -14,38 +14,14 @@ const shots = {
   numberDuel: { src: '/assets/shots/numberduel-home.webp', width: 1600, height: 1093 },
   academy: { src: '/assets/shots/academy-lesson.webp', width: 1280, height: 631 },
   socialLead: { src: '/assets/shots/social-lead-home.webp', width: 1600, height: 880 },
+  socialLeadComments: { src: '/assets/shots/social-lead-comments.webp', width: 1200, height: 800 },
 };
 
 export const heroShot = {
-  url: 'edu.lacefi.co.ke/webdev/courses/what-is-css',
-  ...shots.academy,
-  alt: 'The What is CSS? lesson in LaceFi Academy, with an explanation and a code example',
+  url: 'social-lead.lacefi.co.ke',
+  ...shots.socialLead,
+  alt: 'The Lacefi Social Lead home page: Someone just asked for what you sell',
 };
-
-export interface Tile {
-  id: string;
-  variant: 'lead' | 'sleuth' | 'academy' | 'duel';
-  icon: IconName;
-  title: string;
-  text: string;
-  linkText?: string;
-  shot?: Shot;
-}
-
-export const tiles: Tile[] = [
-  {
-    id: 'social-lead', variant: 'lead', icon: 'chat', title: 'Social Lead',
-    text: 'Finds people asking to buy what you sell in the comments under other sellers\' posts.',
-    shot: { ...shots.socialLead, alt: 'The Lacefi Social Lead home page: Someone just asked for what you sell' },
-  },
-  {
-    id: 'sleuthbox', variant: 'sleuth', icon: 'magnifier', title: 'Sleuthbox',
-    text: 'Solve crime cases by writing SQL.',
-    shot: { ...shots.sleuthbox, alt: 'A Sleuthbox case with its briefing, the SQL console and the evidence tables' },
-  },
-  { id: 'academy', variant: 'academy', icon: 'brackets', title: 'Academy', text: '91 lessons on building websites, HTML to JavaScript.' },
-  { id: 'numberduel', variant: 'duel', icon: 'duel', title: 'Number Duel', text: 'A two-player guessing game.' },
-];
 
 export interface Feature {
   id: string;
@@ -69,7 +45,7 @@ export const business: Feature[] = [
       '3-day free trial, no card needed. Pay by M-Pesa or card',
     ],
     cta: { href: links.socialLeadSignup, label: 'Start free trial', icon: 'chat' },
-    frame: { url: 'social-lead.lacefi.co.ke', ...shots.socialLead, alt: 'The Lacefi Social Lead home page with example buyer comments on a live video' },
+    frame: { url: 'social-lead.lacefi.co.ke', ...shots.socialLeadComments, alt: 'Example comments such as Bei? and Mnadeliver Rongai?, what each means, and its Hot or Warm label' },
   },
 ];
 
@@ -96,3 +72,12 @@ export const learning: Feature[] = [
     frame: { url: 'numberduel.lacefi.co.ke', night: true, ...shots.numberDuel, alt: 'The Number Duel start screen asking for your name and a room ID' },
   },
 ];
+
+// Social Lead video ads, hosted on Cloudflare R2 (media.lacefi.co.ke).
+// Each ad has a 4:5 cut for wide screens and a 9:16 cut for phones.
+const media = 'https://media.lacefi.co.ke/video-ads';
+export const socialLeadAds = ['24s', '33s'].map((len) => ({
+  label: `${len.replace('s', '')} seconds`,
+  feed: { src: `${media}/lacefi-kevin-pays-${len}-feed-4x5.mp4`, poster: `/assets/ads/kevin-pays-${len}-feed-4x5.webp`, width: 1080, height: 1350 },
+  vertical: { src: `${media}/lacefi-kevin-pays-${len}-vertical-9x16.mp4`, poster: `/assets/ads/kevin-pays-${len}-vertical-9x16.webp`, width: 1080, height: 1920 },
+}));

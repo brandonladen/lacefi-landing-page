@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
-import Products from '../components/Products.astro';
 import Learn from '../components/Learn.astro';
 import { business } from '../data/products';
+import AdVideos from '../components/AdVideos.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -12,9 +12,10 @@ import Footer from '../components/Footer.astro';
   <Nav />
   <main id="top">
     <Hero />
-    <Products />
-    <Learn title="For businesses" label="Business products" items={business} plain />
-    <Learn />
+    <Learn title="For businesses" label="Business products" items={business}>
+      <AdVideos />
+    </Learn>
+    <Learn plain />
     <Contact />
   </main>
   <Footer />

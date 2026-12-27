@@ -1,0 +1,17 @@
+---
+// The Social Lead video ads. preload="none": the files are 13-21 MB and only load when played.
+import { socialLeadAds } from '../data/products';
+import '../styles/ads.css';
+---
+<div class="ads" id="social-lead-ads">
+  <h3 data-reveal>Social Lead ads</h3>
+  <div class="ads-row">
+    {socialLeadAds.map((ad) => (
+      <figure class="ad" data-reveal data-stagger>
+        <video class="ad-feed" controls playsinline preload="none" poster={ad.feed.poster} width={ad.feed.width} height={ad.feed.height} src={ad.feed.src}></video>
+        <video class="ad-vertical" controls playsinline preload="none" poster={ad.vertical.poster} width={ad.vertical.width} height={ad.vertical.height} src={ad.vertical.src}></video>
+        <figcaption>{ad.label}</figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
