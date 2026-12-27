@@ -72,3 +72,12 @@ export const learning: Feature[] = [
     frame: { url: 'numberduel.lacefi.co.ke', night: true, ...shots.numberDuel, alt: 'The Number Duel start screen asking for your name and a room ID' },
   },
 ];
+
+// Social Lead video ads, hosted on Cloudflare R2 (media.lacefi.co.ke).
+// Each ad has a 4:5 cut for wide screens and a 9:16 cut for phones.
+const media = 'https://media.lacefi.co.ke/video-ads';
+export const socialLeadAds = ['24s', '33s'].map((len) => ({
+  label: `${len.replace('s', '')} seconds`,
+  feed: { src: `${media}/lacefi-kevin-pays-${len}-feed-4x5.mp4`, poster: `/assets/ads/kevin-pays-${len}-feed-4x5.webp`, width: 1080, height: 1350 },
+  vertical: { src: `${media}/lacefi-kevin-pays-${len}-vertical-9x16.mp4`, poster: `/assets/ads/kevin-pays-${len}-vertical-9x16.webp`, width: 1080, height: 1920 },
+}));
