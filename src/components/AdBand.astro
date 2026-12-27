@@ -1,0 +1,46 @@
+---
+// Social Lead video ad: plays muted on loop once it scrolls into view.
+// preload="none" so the 13 MB file is only fetched when the band is on screen.
+import Icon from './Icon.astro';
+import { socialLeadAd } from '../data/products';
+import { links } from '../data/site';
+import '../styles/adband.css';
+---
+<section class="adband" aria-label="Lacefi Social Lead">
+  <div class="wrap adband-in">
+    <div class="adband-video">
+      <video id="ad-video" muted loop playsinline preload="none" poster={socialLeadAd.poster} width={socialLeadAd.width} height={socialLeadAd.height} src={socialLeadAd.src}></video>
+      <button class="adband-sound" id="ad-sound" type="button" aria-label="Turn sound on" aria-pressed="false">
+        <Icon name="mute" class="ic ad-ic-off" strokeWidth={2} />
+        <Icon name="sound" class="ic ad-ic-on" strokeWidth={2} />
+      </button>
+    </div>
+    <div class="adband-copy">
+      <h2>Someone just asked for what you sell.</h2>
+      <p>Lacefi Social Lead finds buyers who are already asking in the comments, and gives you a reply to send.</p>
+      <a class="btn btn-green" href={links.socialLeadSignup}>Start free trial <Icon name="arrow" size={14} strokeWidth={2.5} /></a>
+      <p class="adband-note">3 days free. No card needed.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const video = document.getElementById('ad-video') as HTMLVideoElement | null;
+  const sound = document.getElementById('ad-sound');
+  if (video && sound) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) video.controls = true;
+    else {
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => { video.controls = true; });
+        else video.pause();
+      }, { threshold: 0.35 }).observe(video);
+    }
+    sound.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.paused) video.play().catch(() => {});
+      sound.setAttribute('aria-pressed', String(!video.muted));
+      sound.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+    });
+  }
+</script>

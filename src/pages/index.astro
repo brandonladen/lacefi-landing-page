@@ -4,7 +4,7 @@ import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Learn from '../components/Learn.astro';
 import { business } from '../data/products';
-import AdVideos from '../components/AdVideos.astro';
+import AdBand from '../components/AdBand.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -12,9 +12,8 @@ import Footer from '../components/Footer.astro';
   <Nav />
   <main id="top">
     <Hero />
-    <Learn title="For businesses" label="Business products" items={business}>
-      <AdVideos />
-    </Learn>
+    <AdBand />
+    <Learn title="For businesses" label="Business products" items={business} />
     <Learn plain />
     <Contact />
   </main>

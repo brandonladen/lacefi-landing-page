@@ -73,11 +73,10 @@ export const learning: Feature[] = [
   },
 ];
 
-// Social Lead video ads, hosted on Cloudflare R2 (media.lacefi.co.ke).
-// Each ad has a 4:5 cut for wide screens and a 9:16 cut for phones.
-const media = 'https://media.lacefi.co.ke/video-ads';
-export const socialLeadAds = ['24s', '33s'].map((len) => ({
-  label: `${len.replace('s', '')} seconds`,
-  feed: { src: `${media}/lacefi-kevin-pays-${len}-feed-4x5.mp4`, poster: `/assets/ads/kevin-pays-${len}-feed-4x5.webp`, width: 1080, height: 1350 },
-  vertical: { src: `${media}/lacefi-kevin-pays-${len}-vertical-9x16.mp4`, poster: `/assets/ads/kevin-pays-${len}-vertical-9x16.webp`, width: 1080, height: 1920 },
-}));
+// The Social Lead video ad, hosted on Cloudflare R2 (media.lacefi.co.ke).
+export const socialLeadAd = {
+  src: 'https://media.lacefi.co.ke/video-ads/lacefi-kevin-pays-24s-feed-4x5.mp4',
+  poster: '/assets/ads/kevin-pays-24s-feed-4x5.webp',
+  width: 1080,
+  height: 1350,
+};
