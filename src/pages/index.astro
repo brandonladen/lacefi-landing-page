@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Products from '../components/Products.astro';
 import Learn from '../components/Learn.astro';
+import { business } from '../data/products';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -12,6 +13,7 @@ import Footer from '../components/Footer.astro';
   <main id="top">
     <Hero />
     <Products />
+    <Learn title="For businesses" label="Business products" items={business} plain />
     <Learn />
     <Contact />
   </main>

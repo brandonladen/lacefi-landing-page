@@ -14,6 +14,9 @@
 .tile-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; font-size: 15px; font-weight: 500; color: var(--green-ink); }
 .tile-img { margin: 24px 0 0 28px; border-radius: 8px 0 0 0; overflow: hidden; box-shadow: var(--shadow-sm); flex: 1; min-height: 180px; }
 .tile-img img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.tile-lead { grid-column: 1 / -1; flex-direction: row; align-items: stretch; }
+.tile-lead .tile-copy { flex: 0 0 38%; padding-bottom: 28px; }
+.tile-lead .tile-img { margin: 28px 0 0 0; min-height: 260px; }
 .tile-sleuth { grid-row: span 2; background: #fbf6ea; box-shadow: inset 0 0 0 1px #efe2bf; }
 .tile-sleuth .tile-img { min-height: 300px; }
 .tile-academy, .tile-duel { padding-bottom: 28px; }
@@ -24,6 +27,9 @@
 @media (max-width: 960px) {
   .bento { grid-template-columns: 1fr; }
   .tile-sleuth { grid-row: auto; }
+  .tile-lead { flex-direction: column; }
+  .tile-lead .tile-copy { flex: none; padding-bottom: 0; }
+  .tile-lead .tile-img { margin: 24px 0 0 28px; }
 }
 @media (max-width: 560px) {
   .products { padding: 80px 0; }
